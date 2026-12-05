@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://c22gr1lyhipyk"]
+
+[ext_resource type="Script" path="res://net/session.gd" id="1_session"]
+[ext_resource type="Script" path="res://player/lives.gd" id="2_lives"]
+[ext_resource type="Script" path="res://voice/voice_chat.gd" id="3_voice"]
+[ext_resource type="Script" path="res://net/level_loader.gd" id="4_levels"]
+[ext_resource type="Script" path="res://net/body_spawner.gd" id="5_bodies"]
+[ext_resource type="Script" path="res://net/lan_advert.gd" id="6_lan"]
+[ext_resource type="Script" path="res://net/public_listing.gd" id="7_public"]
+
+[node name="Session" type="Node"]
+script = ExtResource("1_session")
+
+[node name="Roster" type="Node" parent="."]
+
+[node name="RosterSpawner" type="MultiplayerSpawner" parent="Roster"]
+_spawnable_scenes = PackedStringArray("res://net/player_info.tscn")
+spawn_path = NodePath("..")
+
+[node name="LevelRoot" type="Node3D" parent="."]
+script = ExtResource("4_levels")
+
+[node name="LevelSpawner" type="MultiplayerSpawner" parent="LevelRoot"]
+spawn_path = NodePath("..")
+
+[node name="Bodies" type="Node3D" parent="."]
+script = ExtResource("5_bodies")
+
+[node name="BodySpawner" type="MultiplayerSpawner" parent="Bodies"]
+spawn_path = NodePath("..")
+
+[node name="Lives" type="Node" parent="."]
+script = ExtResource("2_lives")
+
+[node name="Voice" type="Node" parent="."]
+script = ExtResource("3_voice")
+
+[node name="LanAdvert" type="Node" parent="."]
+script = ExtResource("6_lan")
+
+[node name="PublicListing" type="Node" parent="."]
+script = ExtResource("7_public")

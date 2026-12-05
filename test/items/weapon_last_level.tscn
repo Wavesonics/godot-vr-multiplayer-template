@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dm7bup6fheruk"]
+
+[ext_resource type="PackedScene" path="res://test/items/weapon_level.tscn" id="1_level"]
+[ext_resource type="PackedScene" path="res://test/items/weapon_last_gun.tscn" id="2_gun"]
+
+[node name="WeaponLastLevel" instance=ExtResource("1_level")]
+
+[node name="WeaponLastGun" parent="." instance=ExtResource("2_gun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.06, 0.6)

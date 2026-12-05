@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://u41ejnmjm1ko"]
+
+[ext_resource type="Shader" path="res://levels/materials/edge_outline.gdshader" id="1_shader"]
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/base_color = Color(0.27, 0.41, 0.58, 1)
+shader_parameter/inner_inset = 0.14

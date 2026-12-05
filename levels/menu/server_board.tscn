@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bqsemkvidqn8e"]
+
+[ext_resource type="Script" path="res://levels/menu/server_board.gd" id="1_board"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_board"]
+albedo_color = Color(0.08, 0.1, 0.12, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_board"]
+material = SubResource("StandardMaterial3D_board")
+size = Vector3(1.8, 1.3, 0.05)
+
+[node name="ServerBoard" type="Node3D"]
+script = ExtResource("1_board")
+
+[node name="Board" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_board")
+
+[node name="Title" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, 0.03)
+pixel_size = 0.001
+text = "Games"
+font_size = 56
+outline_size = 0
+
+[node name="Status" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0.03)
+pixel_size = 0.001
+font_size = 32
+outline_size = 0
+
+[node name="Rows" type="Node3D" parent="."]

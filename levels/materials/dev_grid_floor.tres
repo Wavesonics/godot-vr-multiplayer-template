@@ -1,0 +1,6 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://daxw2bybn4esc"]
+
+[ext_resource type="Shader" path="res://levels/materials/dev_grid.gdshader" id="1_shader"]
+
+[resource]
+shader = ExtResource("1_shader")

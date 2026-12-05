@@ -1,0 +1,179 @@
+[gd_scene format=3 uid="uid://paw7p3qrxeia"]
+
+[ext_resource type="Script" path="res://player/player.gd" id="1_player"]
+[ext_resource type="PackedScene" uid="uid://bl2nuu3qhlb5k" path="res://addons/godot-xr-tools/functions/movement_direct.tscn" id="2_direct"]
+[ext_resource type="PackedScene" uid="uid://b6bk2pj8vbj28" path="res://addons/godot-xr-tools/functions/movement_turn.tscn" id="3_turn"]
+[ext_resource type="PackedScene" uid="uid://diyu06cw06syv" path="res://addons/godot-xr-tools/player/player_body.tscn" id="4_body"]
+[ext_resource type="PackedScene" path="res://interaction/hand_grabber.tscn" id="5_grabber"]
+[ext_resource type="Script" path="res://player/hurtbox.gd" id="6_hurtbox"]
+[ext_resource type="PackedScene" path="res://interaction/hand_toucher.tscn" id="7_toucher"]
+[ext_resource type="PackedScene" path="res://player/wrist_panel.tscn" id="8_panel"]
+[ext_resource type="PackedScene" uid="uid://cqhw276realc" path="res://addons/godot-xr-tools/functions/function_pointer.tscn" id="9_pointer"]
+[ext_resource type="PackedScene" uid="uid://c2q5phg8w08o" path="res://addons/godot-xr-tools/functions/movement_jump.tscn" id="10_jump"]
+[ext_resource type="PackedScene" uid="uid://clt88d5d1dje4" path="res://addons/godot-xr-tools/functions/movement_crouch.tscn" id="11_crouch"]
+[ext_resource type="Script" path="res://player/player_crouch.gd" id="12_player_crouch"]
+[ext_resource type="Script" path="res://player/player_jump.gd" id="13_player_jump"]
+[ext_resource type="Script" path="res://interaction/grab_highlight.gd" id="14_highlight"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_pose"]
+properties/0/path = NodePath(".:head_pose")
+properties/0/spawn = false
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:left_pose")
+properties/1/spawn = false
+properties/1/replication_mode = 1
+properties/2/path = NodePath(".:right_pose")
+properties/2/spawn = false
+properties/2/replication_mode = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_skin"]
+albedo_color = Color(0.85, 0.72, 0.6, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shirt"]
+albedo_color = Color(0.25, 0.4, 0.7, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_head"]
+material = SubResource("StandardMaterial3D_skin")
+radius = 0.12
+height = 0.24
+
+[sub_resource type="BoxMesh" id="BoxMesh_eyes"]
+size = Vector3(0.16, 0.04, 0.04)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hand"]
+material = SubResource("StandardMaterial3D_skin")
+size = Vector3(0.08, 0.06, 0.14)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_torso"]
+material = SubResource("StandardMaterial3D_shirt")
+radius = 0.17
+height = 0.6
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_head_hurt"]
+radius = 0.15
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_torso_hurt"]
+radius = 0.2
+height = 0.7
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fade"]
+render_priority = 120
+cull_mode = 2
+no_depth_test = true
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_fade"]
+material = SubResource("StandardMaterial3D_fade")
+size = Vector2(2, 2)
+
+[node name="Player" type="Node3D"]
+script = ExtResource("1_player")
+
+[node name="XROrigin3D" type="XROrigin3D" parent="."]
+
+[node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+near = 0.05
+
+[node name="DeathFade" type="MeshInstance3D" parent="XROrigin3D/XRCamera3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.1)
+visible = false
+cast_shadow = 0
+transparency = 1.0
+mesh = SubResource("QuadMesh_fade")
+
+[node name="LeftController" type="XRController3D" parent="XROrigin3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 1.1, -0.3)
+tracker = &"left_hand"
+
+[node name="MovementDirect" parent="XROrigin3D/LeftController" instance=ExtResource("2_direct")]
+strafe = true
+
+[node name="HandGrabber" parent="XROrigin3D/LeftController" instance=ExtResource("5_grabber")]
+
+[node name="HandToucher" parent="XROrigin3D/LeftController" instance=ExtResource("7_toucher")]
+
+[node name="WristPanel" parent="XROrigin3D/LeftController" instance=ExtResource("8_panel")]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.035, -0.01, 0.13)
+
+[node name="RightController" type="XRController3D" parent="XROrigin3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 1.1, -0.3)
+tracker = &"right_hand"
+
+[node name="MovementTurn" parent="XROrigin3D/RightController" instance=ExtResource("3_turn")]
+
+[node name="HandGrabber" parent="XROrigin3D/RightController" instance=ExtResource("5_grabber")]
+hand_index = 1
+
+[node name="HandToucher" parent="XROrigin3D/RightController" instance=ExtResource("7_toucher")]
+hand_index = 1
+
+[node name="FunctionPointer" parent="XROrigin3D/RightController" instance=ExtResource("9_pointer")]
+enabled = false
+distance = 3.0
+show_laser = 0
+laser_length = 1
+collision_mask = 1048577
+suppress_mask = 0
+
+[node name="MovementJump" parent="XROrigin3D/RightController" instance=ExtResource("10_jump")]
+script = ExtResource("13_player_jump")
+jump_button_action = "ax_button"
+
+[node name="MovementCrouch" parent="XROrigin3D/RightController" instance=ExtResource("11_crouch")]
+script = ExtResource("12_player_crouch")
+crouch_button_action = "by_button"
+crouch_type = 1
+
+[node name="PlayerBody" parent="XROrigin3D" instance=ExtResource("4_body")]
+
+[node name="GrabHighlight" type="Node" parent="XROrigin3D" node_paths=PackedStringArray("grabbers")]
+script = ExtResource("14_highlight")
+grabbers = [NodePath("../LeftController/HandGrabber"), NodePath("../RightController/HandGrabber")]
+
+[node name="Avatar" type="Node3D" parent="."]
+
+[node name="Head" type="MeshInstance3D" parent="Avatar"]
+mesh = SubResource("SphereMesh_head")
+
+[node name="Eyes" type="MeshInstance3D" parent="Avatar/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -0.11)
+mesh = SubResource("BoxMesh_eyes")
+
+[node name="Hurtbox" type="Area3D" parent="Avatar/Head"]
+collision_layer = 131072
+collision_mask = 0
+monitoring = false
+script = ExtResource("6_hurtbox")
+
+[node name="Shape" type="CollisionShape3D" parent="Avatar/Head/Hurtbox"]
+shape = SubResource("SphereShape3D_head_hurt")
+
+[node name="LeftHand" type="MeshInstance3D" parent="Avatar"]
+mesh = SubResource("BoxMesh_hand")
+
+[node name="RightHand" type="MeshInstance3D" parent="Avatar"]
+mesh = SubResource("BoxMesh_hand")
+
+[node name="Torso" type="MeshInstance3D" parent="Avatar"]
+mesh = SubResource("CapsuleMesh_torso")
+
+[node name="Hurtbox" type="Area3D" parent="Avatar/Torso"]
+collision_layer = 131072
+collision_mask = 0
+monitoring = false
+script = ExtResource("6_hurtbox")
+
+[node name="Shape" type="CollisionShape3D" parent="Avatar/Torso/Hurtbox"]
+shape = SubResource("CapsuleShape3D_torso_hurt")
+
+[node name="NameTag" type="Label3D" parent="Avatar"]
+billboard = 1
+pixel_size = 0.002
+font_size = 48
+outline_size = 8
+
+[node name="Synchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_interval = 0.05
+replication_config = SubResource("SceneReplicationConfig_pose")

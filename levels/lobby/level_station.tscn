@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://4do7ij3bexyr"]
+
+[ext_resource type="Script" path="res://levels/lobby/level_station.gd" id="1_station"]
+[ext_resource type="PackedScene" path="res://interaction/lever.tscn" id="2_lever"]
+[ext_resource type="Material" path="res://levels/materials/outline_block.tres" id="3_outline"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_console"]
+size = Vector3(1.4, 0.9, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_console"]
+material = ExtResource("3_outline")
+size = Vector3(1.4, 0.9, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_board"]
+albedo_color = Color(0.16, 0.17, 0.2, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_board"]
+material = SubResource("StandardMaterial3D_board")
+size = Vector3(1.4, 1, 0.04)
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_station"]
+properties/0/path = NodePath(".:selected")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath(".:countdown")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+
+[node name="LevelStation" type="Node3D"]
+script = ExtResource("1_station")
+
+[node name="Console" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Console"]
+shape = SubResource("BoxShape3D_console")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Console"]
+mesh = SubResource("BoxMesh_console")
+
+[node name="Board" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -0.23)
+mesh = SubResource("BoxMesh_board")
+
+[node name="Title" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.82, -0.2)
+pixel_size = 0.001
+text = "Level select"
+font_size = 64
+outline_size = 8
+
+[node name="Status" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, -0.2)
+pixel_size = 0.002
+modulate = Color(1, 0.85, 0.3, 1)
+font_size = 72
+outline_size = 12
+
+[node name="Row" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.9, 0.05)
+
+[node name="StartLever" parent="." instance=ExtResource("2_lever")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.94, 0)
+
+[node name="Beep" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+
+[node name="Synchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_station")

@@ -1,0 +1,207 @@
+[gd_scene format=3 uid="uid://burqudecvssa0"]
+
+[ext_resource type="Script" path="res://levels/menu/menu_room.gd" id="1_menu"]
+[ext_resource type="Material" path="res://levels/materials/dev_grid_floor.tres" id="bp_floor"]
+[ext_resource type="Material" path="res://levels/materials/dev_grid_wall.tres" id="bp_wall"]
+[ext_resource type="Material" path="res://levels/materials/outline_block.tres" id="outline_block"]
+[ext_resource type="PackedScene" path="res://interaction/push_button.tscn" id="2_button"]
+[ext_resource type="PackedScene" path="res://interaction/lever.tscn" id="3_lever"]
+[ext_resource type="PackedScene" path="res://levels/menu/notice_sign.tscn" id="4_notice"]
+[ext_resource type="PackedScene" path="res://levels/menu/server_board.tscn" id="5_board"]
+[ext_resource type="PackedScene" path="res://levels/menu/join_console.tscn" id="6_console"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+
+[sub_resource type="Sky" id="Sky_sky"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_env"]
+background_mode = 2
+sky = SubResource("Sky_sky")
+ambient_light_source = 3
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(8, 1, 8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor"]
+material = ExtResource("bp_floor")
+size = Vector3(8, 1, 8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall"]
+size = Vector3(8.4, 3, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall"]
+material = ExtResource("bp_wall")
+size = Vector3(8.4, 3, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ceiling"]
+size = Vector3(8.4, 0.2, 8.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ceiling"]
+material = ExtResource("bp_wall")
+size = Vector3(8.4, 0.2, 8.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_host_stand"]
+size = Vector3(0.5, 1, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_host_stand"]
+material = ExtResource("outline_block")
+size = Vector3(0.5, 1, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_quit_stand"]
+size = Vector3(0.4, 0.85, 0.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_quit_stand"]
+material = ExtResource("outline_block")
+size = Vector3(0.4, 0.85, 0.4)
+
+[node name="Menu" type="Node3D"]
+script = ExtResource("1_menu")
+damage_enabled = false
+fall_damage_scale = 0.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_env")
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+omni_range = 9.0
+shadow_enabled = true
+
+[node name="Floor" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_floor")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("BoxMesh_floor")
+
+[node name="Walls" type="Node3D" parent="."]
+
+[node name="North" type="StaticBody3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -4.1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/North"]
+shape = SubResource("BoxShape3D_wall")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/North"]
+mesh = SubResource("BoxMesh_wall")
+
+[node name="South" type="StaticBody3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 4.1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/South"]
+shape = SubResource("BoxShape3D_wall")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/South"]
+mesh = SubResource("BoxMesh_wall")
+
+[node name="East" type="StaticBody3D" parent="Walls"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 4.1, 1.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/East"]
+shape = SubResource("BoxShape3D_wall")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/East"]
+mesh = SubResource("BoxMesh_wall")
+
+[node name="West" type="StaticBody3D" parent="Walls"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4.1, 1.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/West"]
+shape = SubResource("BoxShape3D_wall")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/West"]
+mesh = SubResource("BoxMesh_wall")
+
+[node name="Ceiling" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ceiling"]
+shape = SubResource("BoxShape3D_ceiling")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ceiling"]
+mesh = SubResource("BoxMesh_ceiling")
+
+[node name="SpawnPoints" type="Node3D" parent="."]
+
+[node name="Spawn0" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+
+[node name="Spawn1" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 1, 0, 0)
+
+[node name="Spawn2" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -1)
+
+[node name="Spawn3" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -1, 0, 0)
+
+[node name="HostStand" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.5, -1.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HostStand"]
+shape = SubResource("BoxShape3D_host_stand")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="HostStand"]
+mesh = SubResource("BoxMesh_host_stand")
+
+[node name="HostButton" parent="." instance=ExtResource("2_button")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1, -1.5)
+text = "Host a game"
+color = Color(0.2, 0.55, 0.25, 1)
+
+[node name="QuitStand" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.425, -1.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="QuitStand"]
+shape = SubResource("BoxShape3D_quit_stand")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="QuitStand"]
+mesh = SubResource("BoxMesh_quit_stand")
+
+[node name="QuitLever" parent="." instance=ExtResource("3_lever")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 2, 0.85, -1.5)
+
+[node name="QuitSign" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.55, -1.5)
+billboard = 2
+pixel_size = 0.002
+text = "Quit"
+font_size = 64
+outline_size = 8
+
+[node name="Notice" parent="." instance=ExtResource("4_notice")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 1.9, 3.95)
+
+[node name="ServerBoardWall" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -3.95)
+
+[node name="JoinConsoleSpot" type="Marker3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2, 0, 2)
+
+[node name="TurnButton" parent="." instance=ExtResource("2_button")]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -4.0, 1.2, 0)
+color = Color(0.3, 0.35, 0.7, 1)
+local_only = true
+
+[node name="ServerBoard" parent="ServerBoardWall" instance=ExtResource("5_board")]
+
+[node name="JoinConsole" parent="JoinConsoleSpot" instance=ExtResource("6_console")]
+
+[node name="PublicStand" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0.5, -1.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PublicStand"]
+shape = SubResource("BoxShape3D_host_stand")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PublicStand"]
+mesh = SubResource("BoxMesh_host_stand")
+
+[node name="PublicButton" parent="." instance=ExtResource("2_button")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 1, -1.5)
+text = "List publicly"
+color = Color(0.3, 0.35, 0.7, 1)
+local_only = true

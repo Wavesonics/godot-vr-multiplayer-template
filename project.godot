@@ -1,0 +1,60 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="VR Multiplayer Template"
+run/main_scene="res://boot/boot.tscn"
+config/features=PackedStringArray("4.7")
+config/icon="res://icon.svg"
+
+[audio]
+
+; godot-opus does no resampling and works at 48 kHz only.
+driver/mix_rate=48000
+driver/enable_input=true
+
+[autoload]
+
+; Registered by the godot-xr-tools plugin. Listed here because the two scripts
+; reference each other by autoload name and fail to compile on a headless
+; import if the plugin has to add them one at a time.
+XRToolsUserSettings="*res://addons/godot-xr-tools/user_settings/user_settings.gd"
+XRToolsRumbleManager="*res://addons/godot-xr-tools/rumble/rumble_manager.gd"
+Session="*res://net/session.tscn"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/LANServerBroadcast/plugin.cfg", "res://addons/gdUnit4/plugin.cfg", "res://addons/godot-xr-tools/plugin.cfg")
+
+[rendering]
+
+renderer/rendering_method.mobile="mobile"
+textures/vram_compression/import_etc2_astc=true
+anti_aliasing/quality/msaa_3d=1
+; On a Quest 3, MSAA together with foveation leaves the view flat gray after the
+; headset is taken off and put back on. Use one or the other there.
+anti_aliasing/quality/msaa_3d.android=0
+
+[xr]
+
+openxr/enabled=true
+; A dedicated server export never tries to start a headset.
+openxr/enabled.dedicated_server=false
+openxr/foveation_level=3
+; Quest 3 has no eye tracking. Left on, the Meta export asks for the eye tracking permission.
+openxr/foveation_eye_tracked=false
+; Desktop runs without a headset fall back to normal mode. The default modal
+; alert blocks that, including the non-headless gdUnit4 test runner.
+openxr/startup_alert=false
+; The OpenXR vendors plugin reads this before the engine registers it, which logs
+; "Property not found" at start. Set here, at the engine's default, it exists from the start.
+openxr/extensions/hand_tracking=false
+shaders/enabled=true

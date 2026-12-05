@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="LevelRegistry" format=3 uid="uid://4guhxf43jv3w"]
+
+[ext_resource type="Script" path="res://levels/level_registry.gd" id="1_registry"]
+[ext_resource type="Script" path="res://levels/level_entry.gd" id="2_entry"]
+
+[sub_resource type="Resource" id="Resource_lobby"]
+script = ExtResource("2_entry")
+id = &"lobby"
+display_name = "Lobby"
+scene_path = "res://levels/lobby/lobby.tscn"
+selectable = false
+
+[sub_resource type="Resource" id="Resource_test_room"]
+script = ExtResource("2_entry")
+id = &"test_room"
+display_name = "Test Room"
+scene_path = "res://levels/test_room/test_room.tscn"
+selectable = false
+
+[sub_resource type="Resource" id="Resource_arena"]
+script = ExtResource("2_entry")
+id = &"arena"
+display_name = "Arena"
+scene_path = "res://levels/arena/arena.tscn"
+
+[sub_resource type="Resource" id="Resource_menu"]
+script = ExtResource("2_entry")
+id = &"menu"
+display_name = "Menu"
+scene_path = "res://levels/menu/menu.tscn"
+selectable = false
+
+[resource]
+script = ExtResource("1_registry")
+entries = Array[ExtResource("2_entry")]([SubResource("Resource_lobby"), SubResource("Resource_test_room"), SubResource("Resource_arena"), SubResource("Resource_menu")])

@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://duw2i5cddgeb0"]
+
+[ext_resource type="PackedScene" path="res://interaction/grabbable.tscn" id="1_grabbable"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cube"]
+size = Vector3(0.15, 0.15, 0.15)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cube"]
+albedo_color = Color(0.9, 0.5, 0.15, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cube"]
+material = SubResource("StandardMaterial3D_cube")
+size = Vector3(0.15, 0.15, 0.15)
+
+[node name="Cube" instance=ExtResource("1_grabbable")]
+mass = 0.5
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_cube")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_cube")

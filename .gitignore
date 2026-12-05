@@ -1,0 +1,31 @@
+
+# Godot 4+ specific ignores
+.godot/
+.import/
+export.cfg
+
+# Imported translations (automatically generated from CSV files)
+*.translation
+
+# Mono-specific ignores
+.mono/
+data_*/
+mono_crash.*.json
+
+# GdUnit4 test reports
+reports/
+
+# System/tool-specific ignores
+.DS_Store
+
+# A Godot MCP server's injected script and machine-specific config, for anyone who uses one
+mcp_interaction_server.gd
+mcp_interaction_server.gd.uid
+.mcp.json
+
+# Local scratch files and export output
+scratch/
+build/
+
+# Android build template, installed by tools/quest.sh or Project > Install Android Build Template
+/android/

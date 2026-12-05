@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://mmg2ayrim4j4"]
+
+[ext_resource type="Script" path="res://levels/menu/join_panel.gd" id="1_panel"]
+[ext_resource type="PackedScene" path="res://addons/godot-xr-tools/objects/keyboard/virtual_keyboard_2d.tscn" id="2_keyboard"]
+
+[sub_resource type="Theme" id="Theme_panel"]
+default_font_size = 22
+
+[node name="JoinPanel" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 740.0
+theme = SubResource("Theme_panel")
+script = ExtResource("1_panel")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.08, 0.1, 0.12, 1)
+
+[node name="Form" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 8.0
+offset_right = 624.0
+offset_bottom = 416.0
+theme_override_constants/separation = 5
+
+[node name="Title" type="Label" parent="Form"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Join a game by address"
+horizontal_alignment = 1
+
+[node name="NameRow" type="HBoxContainer" parent="Form"]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="Form/NameRow"]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+text = "Name"
+
+[node name="NameField" type="LineEdit" parent="Form/NameRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Player"
+
+[node name="NameNote" type="Label" parent="Form"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+theme_override_font_sizes/font_size = 14
+text = "Set at launch with --player"
+horizontal_alignment = 2
+
+[node name="AddressRow" type="HBoxContainer" parent="Form"]
+layout_mode = 2
+
+[node name="AddressLabel" type="Label" parent="Form/AddressRow"]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+text = "Address"
+
+[node name="AddressField" type="LineEdit" parent="Form/AddressRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "host or host:port"
+
+[node name="Recent" type="VBoxContainer" parent="Form"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="JoinButton" type="Button" parent="Form"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 42)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Join"
+
+[node name="Status" type="Label" parent="Form"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.4, 1)
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 3
+max_lines_visible = 2
+
+[node name="Keyboard" parent="." instance=ExtResource("2_keyboard")]
+offset = Vector2(0, 420)
+scale = Vector2(1.6, 1.6)
+transform = Transform2D(1.6, 0, 0, 1.6, 0, 420)

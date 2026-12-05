@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://hydmgpndt27q"]
+
+[ext_resource type="Script" path="res://interaction/hand_toucher.gd" id="1_toucher"]
+
+[node name="HandToucher" type="Area3D"]
+collision_layer = 0
+collision_mask = 262144
+monitorable = false
+script = ExtResource("1_toucher")

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cci88oulijsma"]
+
+[ext_resource type="PackedScene" path="res://interaction/grabbable.tscn" id="1_grabbable"]
+[ext_resource type="Script" path="res://items/key/key.gd" id="2_key"]
+[ext_resource type="PackedScene" path="res://items/key/key_model.glb" id="3_model"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_key"]
+size = Vector3(0.04, 0.02, 0.12)
+
+[node name="Key" instance=ExtResource("1_grabbable")]
+script = ExtResource("2_key")
+mass = 0.2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_key")
+
+[node name="Model" parent="." instance=ExtResource("3_model")]

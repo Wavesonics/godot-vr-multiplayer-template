@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://c8fwq0wvmrql0"]
+
+[ext_resource type="Script" path="res://interaction/hand_grabber.gd" id="1_grabber"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_reach"]
+radius = 0.12
+
+[node name="HandGrabber" type="Area3D"]
+collision_layer = 0
+collision_mask = 65537
+monitorable = false
+script = ExtResource("1_grabber")
+
+[node name="Reach" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_reach")

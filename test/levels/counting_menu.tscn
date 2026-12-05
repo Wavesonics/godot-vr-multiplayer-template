@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bcu3w6jiqxevh"]
+
+[ext_resource type="PackedScene" path="res://levels/menu/menu.tscn" id="1_menu"]
+[ext_resource type="Script" path="res://test/levels/counting_menu.gd" id="2_counting"]
+
+[node name="Menu" instance=ExtResource("1_menu")]
+script = ExtResource("2_counting")

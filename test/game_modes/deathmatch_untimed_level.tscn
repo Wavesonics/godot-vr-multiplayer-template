@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://5k4b78t8dhqj"]
+
+[ext_resource type="PackedScene" path="res://test/game_modes/deathmatch_level.tscn" id="1_level"]
+
+[node name="DeathmatchLevel" instance=ExtResource("1_level")]
+
+[node name="Deathmatch" parent="."]
+round_seconds = 0

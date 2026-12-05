@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://jbfo8ycswf2t"]
+
+[ext_resource type="Script" path="res://levels/menu/join_console.gd" id="1_console"]
+[ext_resource type="Script" uid="uid://eavk7267igp7" path="res://addons/godot-xr-tools/objects/viewport_2d_in_3d.gd" id="2_viewport"]
+[ext_resource type="Script" uid="uid://cpl5yiyf1ypft" path="res://addons/godot-xr-tools/objects/viewport_2d_in_3d_body.gd" id="5_screen_body"]
+[ext_resource type="PackedScene" path="res://levels/menu/join_panel.tscn" id="3_panel"]
+[ext_resource type="Material" path="res://levels/materials/outline_block.tres" id="4_block"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_stand"]
+size = Vector3(0.72, 0.95, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_stand"]
+material = ExtResource("4_block")
+size = Vector3(0.72, 0.95, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_top"]
+size = Vector3(0.72, 0.78, 0.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_top"]
+material = ExtResource("4_block")
+size = Vector3(0.72, 0.78, 0.03)
+
+[sub_resource type="QuadMesh" id="QuadMesh_screen"]
+resource_local_to_scene = true
+size = Vector2(0.64, 0.74)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_screen"]
+resource_local_to_scene = true
+size = Vector3(0.64, 0.74, 0.02)
+
+[node name="JoinConsole" type="Node3D"]
+script = ExtResource("1_console")
+
+[node name="Stand" type="StaticBody3D" parent="."]
+
+[node name="StandShape" type="CollisionShape3D" parent="Stand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
+shape = SubResource("BoxShape3D_stand")
+
+[node name="StandMesh" type="MeshInstance3D" parent="Stand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
+mesh = SubResource("BoxMesh_stand")
+
+[node name="TopShape" type="CollisionShape3D" parent="Stand"]
+transform = Transform3D(1, 0, 0, 0, 0.573576, 0.819152, 0, -0.819152, 0.573576, 0, 1.1536, -0.0115)
+shape = SubResource("BoxShape3D_top")
+
+[node name="TopMesh" type="MeshInstance3D" parent="Stand"]
+transform = Transform3D(1, 0, 0, 0, 0.573576, 0.819152, 0, -0.819152, 0.573576, 0, 1.1536, -0.0115)
+mesh = SubResource("BoxMesh_top")
+
+[node name="Screen" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.573576, 0.819152, 0, -0.819152, 0.573576, 0, 1.17, 0)
+script = ExtResource("2_viewport")
+screen_size = Vector2(0.64, 0.74)
+collision_layer = 1048576
+scene = ExtResource("3_panel")
+viewport_size = Vector2(640, 740)
+transparent = 0
+unshaded = true
+
+[node name="Viewport" type="SubViewport" parent="Screen"]
+disable_3d = true
+gui_embed_subwindows = true
+size = Vector2i(640, 740)
+render_target_update_mode = 1
+
+[node name="Screen" type="MeshInstance3D" parent="Screen"]
+mesh = SubResource("QuadMesh_screen")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Screen"]
+collision_layer = 1048576
+collision_mask = 0
+script = ExtResource("5_screen_body")
+screen_size = Vector2(0.64, 0.74)
+viewport_size = Vector2(640, 740)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Screen/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.01)
+shape = SubResource("BoxShape3D_screen")

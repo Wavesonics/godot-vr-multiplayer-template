@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://dtjxbrboap4jk"]
+
+[ext_resource type="PackedScene" path="res://interaction/grabbable.tscn" id="1_grabbable"]
+[ext_resource type="Script" path="res://items/weapon.gd" id="2_weapon"]
+[ext_resource type="Script" path="res://items/sword/blade.gd" id="3_blade"]
+[ext_resource type="PackedScene" path="res://items/sword/sword_model.glb" id="4_model"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sword"]
+size = Vector3(0.06, 0.03, 1.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_blade"]
+size = Vector3(0.06, 0.03, 0.8)
+
+[node name="Sword" instance=ExtResource("1_grabbable")]
+mass = 1.2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.3)
+shape = SubResource("BoxShape3D_sword")
+
+[node name="Model" parent="." instance=ExtResource("4_model")]
+
+[node name="Weapon" type="Node" parent="."]
+script = ExtResource("2_weapon")
+damage = 34
+max_range = 1.2
+hit_interval = 0.4
+
+[node name="Blade" type="Area3D" parent="."]
+script = ExtResource("3_blade")
+
+[node name="Shape" type="CollisionShape3D" parent="Blade"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.4)
+shape = SubResource("BoxShape3D_blade")
+
+[node name="Tip" type="Marker3D" parent="Blade"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.8)

@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://erj8d45e32i8"]
+
+[ext_resource type="Shader" path="res://levels/materials/dev_grid.gdshader" id="1_shader"]
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/base_color = Color(0.8, 0.79, 0.76, 1)
+shader_parameter/line_color = Color(0.55, 0.55, 0.56, 1)

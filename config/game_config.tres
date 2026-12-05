@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="GameConfig" format=3 uid="uid://dkl61vrfg2udk"]
+
+[ext_resource type="Script" path="res://config/game_config.gd" id="1_config"]
+
+[resource]
+script = ExtResource("1_config")
+game_name = "VR Multiplayer Template"
+protocol_version = 2
+default_port = 31000
+max_players = 8
+repository_url = ""
+respawn_delay = 3.0
+max_health = 100
+voice_bitrate = 24000
+voice_hearing_distance = 25.0
+preferred_refresh_rate = 90.0
+fall_damage_enabled = true
+fall_safe_speed = 7.0
+fall_damage_per_speed = 12.0
+jump_enabled = true
+jump_velocity = 3.0
+crouch_enabled = true
+crouch_height = 1.0
+grab_highlight_enabled = true
+grab_haptics_enabled = true
