@@ -28,7 +28,7 @@ All but `RECORD_AUDIO` are granted at install without a prompt.
 Settings that matter on Quest:
 
 - Physics runs at the headset's refresh rate (72, 90 or 120 Hz), and the game asks for 90 Hz (`preferred_refresh_rate` in `config/game_config.tres`). A run without a headset and a dedicated server stay at 60. Nothing in the rules depends on the tick rate.
-- Foveated rendering is on at level high (`xr/openxr/foveation_level`), not dynamic. MSAA is off on Android (`anti_aliasing/quality/msaa_3d.android=0`) and 2x elsewhere. On a Quest 3, foveation and MSAA together leave the view flat gray after the headset is taken off and put back on, so pick one: to use MSAA on Quest, turn foveation off.
+- Foveated rendering is on at level high on Android (`xr/openxr/foveation_level.android=3`), not dynamic, and off on desktop. MSAA is off on Android (`anti_aliasing/quality/msaa_3d.android=0`) and 4x on desktop. On a Quest 3, foveation and MSAA together leave the view flat gray after the headset is taken off and put back on, so pick one: to use MSAA on Quest, turn foveation off.
 - In debug builds the log shows a `DEVICE_REPORT` line 5 s and again 20 s after start (platform, renderer, refresh and physics rates, the preferred rate, the refresh rates the headset offered, the one the game asked for and when, a log of each refresh rate step, whether Opus loaded, the microphone permission, LAN state). A debug build on the Quest also prints a `FRAME_REPORT` line every 10 s (frame and physics times, player count); any other run prints it only when started with `--frame-report`. Runs that print it also print a `FALL_REPORT` line for each landing the host judges (drop, timing, landing speed, health after). `tools/quest.sh log` shows them.
 
 ## Tested on hardware

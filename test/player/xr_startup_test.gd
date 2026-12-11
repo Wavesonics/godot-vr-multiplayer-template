@@ -124,6 +124,23 @@ func test_nothing_offered_asks_for_nothing() -> void:
 	assert_int(Engine.physics_ticks_per_second).is_equal(60)
 
 
+## SteamVR and other desktop runtimes often offer no refresh rate list while reporting the headset's
+## current rate: physics still matches the reported rate (clamped to MAX_PHYSICS_RATE) without asking.
+func test_desktop_runtime_without_offered_rates_still_sets_physics_rate() -> void:
+	var headset := FakeHeadset.new()
+	headset.offered = []
+	headset.display_refresh_rate = 90.0
+	headset.requests.clear()
+	XrStartup.ask_for_rate(headset, 90.0, "begun")
+	assert_array(headset.requests).is_empty()
+	assert_int(Engine.physics_ticks_per_second).is_equal(90)
+	headset.display_refresh_rate = 144.0
+	headset.requests.clear()
+	XrStartup.ask_for_rate(headset, 90.0, "focused")
+	assert_array(headset.requests).is_empty()
+	assert_int(Engine.physics_ticks_per_second).is_equal(XrStartup.MAX_PHYSICS_RATE)
+
+
 ## A change away from the pick is answered with one more request, at most
 ## XrStartup.MAX_CHANGE_REQUESTS times a session, so the game never fights a runtime that refuses it.
 func test_a_change_away_from_the_pick_is_asked_back_a_few_times() -> void:

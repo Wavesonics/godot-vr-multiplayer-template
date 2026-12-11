@@ -1,6 +1,0 @@
-# Source for key_model.glb. Forma is Z-up: +Y is Godot -Z (forward), +Z is Godot +Y (up).
-_ring = cyl(0.02,0.01,segs=8) | cut(cyl(0.011,0.02,segs=8)) | move(0,-0.04,0)
-_shaft = cyl(0.005,0.086,segs=6,axis=y) | move(0,0.017,0)
-_tooth1 = box(0.018,0.012,0.009) | move(0.012,0.048,0)
-_tooth2 = box(0.014,0.012,0.009) | move(0.01,0.03,0)
-key_model = _ring | add(_shaft) | add(_tooth1) | add(_tooth2) | flat() | mat("key_brass", color=(0.95,0.8,0.2), metallic=0.8, roughness=0.4)

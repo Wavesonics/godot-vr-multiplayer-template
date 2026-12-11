@@ -1,8 +1,0 @@
-# Source for sword_model.glb. Forma is Z-up: +Y is Godot -Z (forward), +Z is Godot +Y (up).
-_bl = extrude2d([(-0.025,0.03),(0.025,0.03),(0.025,0.7),(0,0.8),(-0.025,0.7)], -0.004, 0.004)
-_ridge = box(0.012,0.68,0.014) | move(0,0.37,0)
-sword_blade = _bl | add(_ridge) | flat() | mat("sword_steel", color=(0.8,0.82,0.85), metallic=0.8, roughness=0.3)
-sword_guard = box(0.13,0.025,0.03) | move(0,0.0125,0) | flat() | mat("sword_guard", color=(0.7,0.55,0.2), metallic=0.8, roughness=0.4)
-_handle = cyl(0.016,0.2,segs=6,axis=y) | move(0,-0.1,0)
-_pommel = cyl(0.024,0.03,segs=6,axis=y) | move(0,-0.215,0)
-sword_hilt = _handle | add(_pommel) | flat() | mat("sword_hilt", color=(0.35,0.22,0.12), roughness=0.8)

@@ -70,7 +70,7 @@ func _join(server: Node, client: Node, port: int, dedicated: bool = false) -> vo
 	fail("client never got its bodies")
 
 
-## A headless game (a dedicated server, a load bot, a smoke instance) gives its own body no rig; only
+## A headless game (a dedicated server, a headless client) gives its own body no rig; only
 ## tests keep one, through Player.keep_rig_headless.
 func test_headless_local_body_keeps_its_rig_only_when_asked() -> void:
 	Player.keep_rig_headless = false

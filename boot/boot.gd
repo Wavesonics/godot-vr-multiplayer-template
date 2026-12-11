@@ -3,9 +3,6 @@ extends Node
 ## Loaded by path, so nothing depends on the simulator addon unless it is used.
 const XR_SIMULATOR_PATH := "res://addons/xr-simulator/XRSimulator.tscn"
 const MENU_LEVEL := &"menu"
-## The smoke test driver, a dev tool the public template leaves out. Named by uid so this script
-## does not depend on it, and so a copy without it still runs.
-const DEV_DRIVER_UID := "uid://du3x6shb4lnmv"
 ## Seconds after start the debug build logs DeviceReport.line(), and logs it again, to catch a late
 ## change such as the headset's refresh rate.
 const DEVICE_REPORT_DELAYS: Array[float] = [5.0, 20.0]
@@ -15,7 +12,7 @@ var _asked_again: bool = false
 
 
 func _ready() -> void:
-	var args := LaunchArgs.parse(OS.get_cmdline_user_args(), OS.has_feature("dedicated_server"), LaunchArgs.dev_allowed())
+	var args := LaunchArgs.parse(OS.get_cmdline_user_args(), OS.has_feature("dedicated_server"))
 	var headless := DisplayServer.get_name() == "headless"
 	# Never on a headless run, so tests and servers leave the player's file alone.
 	if not headless:
@@ -24,9 +21,6 @@ func _ready() -> void:
 		var config := Session.config.duplicate() as GameConfig
 		config.max_players = args.max_players
 		Session.config = config
-	var driver := dev_driver(args)
-	if driver != null:
-		add_child(driver)
 	if LaunchArgs.wants_xr(args.mode, headless):
 		_start_xr()
 	if OS.get_name() == "Android":
@@ -42,8 +36,8 @@ func _ready() -> void:
 	var port := args.port if args.port > 0 else Session.config.default_port
 	apply_args(Session, args)
 	# A windowed player always has the menu room to come back to; a dedicated server has no player.
-	if args.mode != LaunchArgs.Mode.SERVER:
-		Session.menu_level = args.menu_level if headless else MENU_LEVEL
+	if args.mode != LaunchArgs.Mode.SERVER and not headless:
+		Session.menu_level = MENU_LEVEL
 	match args.mode:
 		LaunchArgs.Mode.SERVER:
 			_host(port, true, headless)
@@ -79,18 +73,6 @@ static func apply_args(session: GameSession, args: LaunchArgs) -> void:
 	session.advertise_lan = args.lan
 	session.list_publicly = args.is_public
 
-
-## The smoke driver the dev flags ask for, or null. Without --smoke only the "bot" action starts it.
-static func dev_driver(args: LaunchArgs) -> Node:
-	if args.smoke_seconds <= 0.0 and args.smoke_action != "bot":
-		return null
-	if not ResourceLoader.exists(DEV_DRIVER_UID):
-		push_warning("The smoke flags need the smoke test driver, which this copy of the project does not have.")
-		return null
-	var driver := (load(DEV_DRIVER_UID) as GDScript).new() as Node
-	driver.set("seconds", args.smoke_seconds)
-	driver.set("action", args.smoke_action)
-	return driver
 
 
 func _host(port: int, dedicated: bool, headless: bool) -> void:

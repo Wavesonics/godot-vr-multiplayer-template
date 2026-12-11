@@ -6,7 +6,7 @@ Back to the [README](../../README.md).
 
 ## In a session
 
-**Controls**: the left stick moves and the right stick turns (snap or smooth, switched in the menu room). Grip grabs, trigger uses what you hold. An empty hand outlines the item its grip would take, and the controller gives a short pulse once the server confirms a grab. A on the right controller jumps and B toggles a crouch, for playing seated or when you cannot bend down; crouching in person works too. Developers can turn jump and crouch off in `config/game_config.tres` (see [Tuning](configuration.md#tuning)).
+**Controls**: the left stick moves and the right stick turns (snap or smooth, switched in the menu room). Grip grabs, trigger uses what you hold. An empty hand outlines the item its grip would take, and the controller gives a short pulse once the server confirms a grab. A on the right controller jumps and B toggles a crouch, for playing seated or when you cannot bend down; crouching in person works too (on Vive wands and WMR controllers without A/B buttons, right trackpad click jumps and the right menu button toggles crouch; see [PC VR](pc-vr.md#controller-bindings)). Developers can turn jump and crouch off in `config/game_config.tres` (see [Tuning](configuration.md#tuning)).
 
 The lobby (`levels/lobby/lobby.tscn`) has a table with a cube, a gun, a sword and a key, a second cube on the floor, and an inner wall with a door the key opens (a `DoorKey` held at the door's lock). Damage is on, so you can fight there; dying just respawns you.
 

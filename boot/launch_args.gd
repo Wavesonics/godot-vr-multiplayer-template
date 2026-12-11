@@ -12,20 +12,14 @@ var player_name: String = ""
 var is_public: bool = false
 var lan: bool = true
 var level: StringName = &""
-var smoke_seconds: float = 0.0
-var smoke_action: String = ""
 ## 0 means use the config default.
 var max_players: int = 0
-## Dev flag for headless runs: the level to fall back to when the session ends. Windowed runs
-## always fall back to the menu.
-var menu_level: StringName = &""
 ## Print FrameReport lines on any platform and in any build (see wants_frame_report()).
 var frame_report: bool = false
 
 
 ## A build with the `dedicated_server` feature tag passes `dedicated_build` and is always a server.
-## Without `dev_allowed` (see dev_allowed()), --smoke, --smoke-action and --menu-level are ignored.
-static func parse(args: PackedStringArray, dedicated_build: bool = false, dev_allowed: bool = false) -> LaunchArgs:
+static func parse(args: PackedStringArray, dedicated_build: bool = false) -> LaunchArgs:
 	var result := LaunchArgs.new()
 	for arg: String in args:
 		var key := arg
@@ -60,15 +54,6 @@ static func parse(args: PackedStringArray, dedicated_build: bool = false, dev_al
 				result.lan = false
 			"--level":
 				result.level = StringName(value)
-			"--smoke":
-				if dev_allowed and value.is_valid_float():
-					result.smoke_seconds = value.to_float()
-			"--smoke-action":
-				if dev_allowed:
-					result.smoke_action = value
-			"--menu-level":
-				if dev_allowed:
-					result.menu_level = StringName(value)
 			"--frame-report":
 				result.frame_report = true
 			"--max-players":
@@ -77,11 +62,6 @@ static func parse(args: PackedStringArray, dedicated_build: bool = false, dev_al
 	if dedicated_build:
 		result.mode = Mode.SERVER
 	return result
-
-
-## Dev flags work in the editor and in debug builds, never in a release export.
-static func dev_allowed() -> bool:
-	return OS.has_feature("editor") or OS.is_debug_build()
 
 
 ## Android debug builds always report frames, for a headset under test; elsewhere only with the flag,

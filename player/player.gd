@@ -21,7 +21,7 @@ const SPEAKING_TINT := Color(0.4, 1.0, 0.4)
 const POINTER_PANELS := &"pointer_panels"
 const FALL_REPORT := "FALL_REPORT "
 
-## A headless run (a dedicated server, a load bot, a smoke instance) gives its own body no rig, so
+## A headless run (a dedicated server, a headless client) gives its own body no rig, so
 ## nothing but the session moves it. Tests set this so headless test runs keep the local rig and
 ## exercise the same paths a windowed run does.
 static var keep_rig_headless: bool = false

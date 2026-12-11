@@ -1,4 +1,3 @@
-
 # Godot 4+ specific ignores
 .godot/
 .import/
@@ -18,13 +17,7 @@ reports/
 # System/tool-specific ignores
 .DS_Store
 
-# A Godot MCP server's injected script and machine-specific config, for anyone who uses one
-mcp_interaction_server.gd
-mcp_interaction_server.gd.uid
-.mcp.json
-
-# Local scratch files and export output
-scratch/
+# Export output
 build/
 
 # Android build template, installed by tools/quest.sh or Project > Install Android Build Template

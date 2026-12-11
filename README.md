@@ -4,12 +4,12 @@ A Godot 4.7 project template for small multiplayer VR games. Players start in a 
 
 ![The lobby, with the level select station and the item table](screenshots/lobby_station.png)
 
-The Quest is the target and the only headset it has run on so far (see [Tested on hardware](#tested-on-hardware)); on a desktop with no headset, an XR simulator drives the same rig from keyboard and mouse.
+Quest standalone and PC VR (Windows and Linux via OpenXR) are the targets, with Quest 3 tested on real hardware so far (see [Tested on hardware](#tested-on-hardware)); on a desktop with no headset, an XR simulator drives the same rig from keyboard and mouse.
 
 ## Requirements
 
 - Godot 4.7 (developed on 4.7.2), standard build, with the 4.7 export templates for exporting.
-- A Meta Quest 3, a PC VR headset, or neither: with no headset the desktop simulator runs the game from the editor. Only the Quest 3 has been tried; PC VR is untested.
+- A Meta Quest 3, a PC VR headset (Windows or Linux through SteamVR or another OpenXR runtime), or neither: with no headset the desktop simulator runs the game from the editor. Only the Quest 3 has been tried on real hardware; PC VR is untested.
 - For Quest builds: Godot's Android export set up once (Android SDK, Java and a debug keystore in Editor Settings, as Godot's "Exporting for Android" page describes) and `adb` on the path.
 
 ## Quick start
@@ -23,7 +23,7 @@ export GODOT_BIN=/path/to/Godot_v4.7.2-stable_linux.x86_64
 tools/quest.sh all
 ```
 
-[Getting started](docs/guide/getting-started.md) and [Quest](docs/guide/quest.md) cover the details.
+[Getting started](docs/guide/getting-started.md), [Quest](docs/guide/quest.md) and [PC VR](docs/guide/pc-vr.md) cover the details.
 
 ## What is in it
 
@@ -48,6 +48,10 @@ Press Play and the menu room opens: host, join from the server board, or join by
 ### Quest
 
 `tools/quest.sh` builds a debug APK with the "Quest" export preset, installs it, runs it and shows its log. The guide lists the steps, the Android permissions and the settings that matter on Quest (refresh rate, foveation, MSAA, the debug report lines). See [Quest](docs/guide/quest.md).
+
+### PC VR
+
+Export presets for Windows and Linux, OpenXR controller bindings (Touch, Valve Index, Steam Frame, Vive wands, HP Reverb G2, WMR), desktop GPU settings (Forward+, 4x MSAA, foveation off) and mixed sessions with Quest players. See [PC VR](docs/guide/pc-vr.md).
 
 ### Controls
 

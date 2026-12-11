@@ -29,15 +29,6 @@ func test_session_values_follow_the_arguments() -> void:
 	assert_bool(session.advertise_lan).is_false()
 
 
-func test_no_dev_driver_when_dev_flags_are_not_allowed() -> void:
-	for args: Array in [["--smoke=2", "--host"], ["--smoke-action=bot", "--join=127.0.0.1"]]:
-		assert_object(BOOT.dev_driver(LaunchArgs.parse(PackedStringArray(args), false, false))).is_null()
-
-
-func test_no_dev_driver_without_a_dev_flag() -> void:
-	assert_object(BOOT.dev_driver(LaunchArgs.parse(PackedStringArray(["--host"]), false, true))).is_null()
-
-
 ## Between the request and its answer the permission reads as pending, not as never asked.
 func test_microphone_request_waits_as_pending() -> void:
 	var session: GameSession = _new_session()

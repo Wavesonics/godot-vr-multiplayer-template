@@ -38,7 +38,7 @@ enabled=PackedStringArray("res://addons/LANServerBroadcast/plugin.cfg", "res://a
 
 renderer/rendering_method.mobile="mobile"
 textures/vram_compression/import_etc2_astc=true
-anti_aliasing/quality/msaa_3d=1
+anti_aliasing/quality/msaa_3d=2
 ; On a Quest 3, MSAA together with foveation leaves the view flat gray after the
 ; headset is taken off and put back on. Use one or the other there.
 anti_aliasing/quality/msaa_3d.android=0
@@ -48,7 +48,8 @@ anti_aliasing/quality/msaa_3d.android=0
 openxr/enabled=true
 ; A dedicated server export never tries to start a headset.
 openxr/enabled.dedicated_server=false
-openxr/foveation_level=3
+; Desktop GPUs stay at full edge resolution with MSAA; Quest uses high fixed foveation.
+openxr/foveation_level.android=3
 ; Quest 3 has no eye tracking. Left on, the Meta export asks for the eye tracking permission.
 openxr/foveation_eye_tracked=false
 ; Desktop runs without a headset fall back to normal mode. The default modal

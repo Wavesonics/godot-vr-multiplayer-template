@@ -30,12 +30,12 @@ func _option(preset_name: String, key: String) -> Variant:
 	return _file.get_value(_section(preset_name) + ".options", key, null)
 
 
-func test_three_presets() -> void:
+func test_four_presets() -> void:
 	var names: Array[String] = []
 	for section: String in _file.get_sections():
 		if not section.ends_with(".options"):
 			names.append(_file.get_value(section, "name", ""))
-	assert_array(names).contains_exactly_in_any_order(["Quest", "Linux server", "Linux"])
+	assert_array(names).contains_exactly_in_any_order(["Quest", "Linux server", "Linux", "Windows"])
 
 
 func test_quest_is_an_arm64_openxr_build_for_meta() -> void:
@@ -70,6 +70,25 @@ func test_linux_preset_is_a_desktop_build() -> void:
 	assert_str(_file.get_value(section, "platform", "")).is_equal("Linux")
 	assert_bool(_file.get_value(section, "dedicated_server", true)).is_false()
 	assert_str(_file.get_value(section, "export_path", "")).is_equal("build/linux/template.x86_64")
+
+
+func test_windows_preset_is_a_desktop_build() -> void:
+	var section := _section("Windows")
+	assert_str(_file.get_value(section, "platform", "")).is_equal("Windows Desktop")
+	assert_bool(_file.get_value(section, "dedicated_server", true)).is_false()
+	assert_str(_file.get_value(section, "export_path", "")).is_equal("build/windows/template.exe")
+	assert_str(_option("Windows", "binary_format/architecture")).is_equal("x86_64")
+
+
+## Desktop GPUs use 4x MSAA without fixed foveation; Android keeps foveation high and MSAA off.
+func test_desktop_and_android_rendering_settings() -> void:
+	var project := ConfigFile.new()
+	assert_int(project.load("res://project.godot")).is_equal(OK)
+	assert_int(project.get_value("rendering", "anti_aliasing/quality/msaa_3d", 0)).is_equal(2)
+	assert_int(project.get_value("rendering", "anti_aliasing/quality/msaa_3d.android", -1)).is_equal(0)
+	assert_str(project.get_value("rendering", "renderer/rendering_method.mobile", "")).is_equal("mobile")
+	assert_int(project.get_value("xr", "openxr/foveation_level", 0)).is_equal(0)
+	assert_int(project.get_value("xr", "openxr/foveation_level.android", 0)).is_equal(3)
 
 
 ## Release keys and every password live in .godot/export_credentials.cfg, never in the shared file.
