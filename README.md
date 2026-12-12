@@ -109,3 +109,13 @@ The template's own code is under the MIT license (`LICENSE`). Each addon in `add
 - [Godot OpenXR Vendors](https://github.com/GodotVR/godot_openxr_vendors): MIT for the plugin. Its Meta build (`.bin/android/*/godotopenxr-meta-*.aar`, which the Quest export packs into the APK) is under the Oculus SDK License Agreement (`meta/LICENSE-SDK`), which anyone shipping a Quest app accepts; the OpenXR loader is under Apache 2.0 (`meta/LICENSE-LOADER`). The other vendor folders carry their own licenses.
 - [Godot XR Simulator](https://github.com/zoyter/godot-xr-simulator), a fork of [godot-vr-simulator](https://github.com/Cafezinhu/godot-vr-simulator): MIT. Editor runs only.
 - `addons/server_repository` is part of this template, under its MIT license.
+
+## 🪨 Dark Rock Studios
+
+[**Dark Rock Studios**](https://darkrock.studio/) is all about building **Free and Open Source Software**.
+
+🐛 Found bugs?  
+💡 Have suggestions?  
+📚 Want to help translate?  
+🎮 Interested in our other apps?  
+👉 Join our community of Open Source enthusiasts on [**Discord**](https://discord.gg/49Kj5mMj6d)!
